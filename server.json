@@ -1,0 +1,28 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "ai.mountainwave.meridian/meridian",
+  "title": "Meridian by Mountain Wave",
+  "description": "574.8M+ US & global public records across 17 verticals: FDA, USPTO, SEC, CMS, EPA, permits, courts.",
+  "version": "1.8.0",
+  "websiteUrl": "https://meridian.mountainwave.ai",
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://meridian.mountainwave.ai/mcp",
+      "headers": [
+        {
+          "name": "X-API-Key",
+          "description": "Optional. Public tools answer without a key at a low rate limit. Free Sandbox key (500 calls/month, no card): POST https://meridian.mountainwave.ai/api/v1/keys/sandbox. Pro/Team subscriptions: https://meridian.mountainwave.ai/pricing",
+          "isRequired": false,
+          "isSecret": true
+        },
+        {
+          "name": "PAYMENT-SIGNATURE",
+          "description": "Optional x402 v2 Base Mainnet USDC pay-per-call payment signature (gasless EIP-3009 via Coinbase CDP Facilitator). Manifest: https://meridian.mountainwave.ai/.well-known/x402.json",
+          "isRequired": false,
+          "isSecret": true
+        }
+      ]
+    }
+  ]
+}

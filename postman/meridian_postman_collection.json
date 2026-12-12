@@ -1,0 +1,201 @@
+{
+  "info": {
+    "_postman_id": "8e44b1d0-6f2a-4b11-9c01-meridian0001",
+    "name": "Meridian by Mountain Wave \u2014 Public Records & x402 API",
+    "description": "Query 574.8M+ verified US federal and international open-government public records across 17 verticals (FDA/Global Regulatory, USPTO Patents, SEC Form ADV/Form D/EDGAR, DOL ERISA 5500, USAspending GovCon, CMS Federal Pricing, Construction Permits, EPA, FDIC/NCUA, Geospatial). Free Sandbox key (500/mo), Stripe Pro/Team, or x402 Base Mainnet USDC pay-per-call. Trust Center: https://meridian.mountainwave.ai/trust",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "https://meridian.mountainwave.ai"
+    },
+    {
+      "key": "apiKey",
+      "value": ""
+    }
+  ],
+  "auth": {
+    "type": "apikey",
+    "apikey": [
+      {
+        "key": "key",
+        "value": "X-API-Key",
+        "type": "string"
+      },
+      {
+        "key": "value",
+        "value": "{{apiKey}}",
+        "type": "string"
+      },
+      {
+        "key": "in",
+        "value": "header",
+        "type": "string"
+      }
+    ]
+  },
+  "item": [
+    {
+      "name": "Discovery & Auth",
+      "item": [
+        {
+          "name": "Provision Free Sandbox API Key (500/mo)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"dev@company.com\",\n  \"name\": \"Postman Sandbox\"\n}"
+            },
+            "url": "{{baseUrl}}/api/v1/keys/sandbox"
+          }
+        },
+        {
+          "name": "Platform & Commerce Status",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/v1/commerce/status"
+          }
+        },
+        {
+          "name": "x402 v2 Base USDC Discovery Manifest",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/.well-known/x402.json"
+          }
+        },
+        {
+          "name": "Official MCP Registry server.json",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/.well-known/mcp/server.json"
+          }
+        },
+        {
+          "name": "Legal Clearance & Provenance Ledger",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/v1/legal/clearance"
+          }
+        }
+      ]
+    },
+    {
+      "name": "US FDA & Global Medical-Product Regulatory",
+      "item": [
+        {
+          "name": "Search FDA 510(k) Clearances",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/v1/fda/510k?q=catheter&limit=10"
+          }
+        },
+        {
+          "name": "Search FDA Recalls",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/v1/fda/recalls?q=infusion&limit=10"
+          }
+        },
+        {
+          "name": "Search Global Regulatory Crosswalk",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/v1/global-reg/search?q=stent&limit=10"
+          }
+        },
+        {
+          "name": "FDA Inspections & Citations",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/v1/fda/inspections?q=device&limit=10"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Patents & Multimodal IP",
+      "item": [
+        {
+          "name": "Search USPTO Patents",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/v1/patents/search?q=catheter&limit=10"
+          }
+        },
+        {
+          "name": "Search USPTO Patents (x402 HTTP 402 Challenge)",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/v1/patents/search?q=catheter&payment=x402"
+          }
+        }
+      ]
+    },
+    {
+      "name": "SEC Form ADV, Form D & ERISA 5500",
+      "item": [
+        {
+          "name": "Search SEC Form ADV Investment Advisers",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/v1/advisers/search?q=wealth&limit=10"
+          }
+        },
+        {
+          "name": "Search SEC EDGAR Filings",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/v1/sec/search?q=medical&limit=10"
+          }
+        },
+        {
+          "name": "Search DOL ERISA Form 5500 Plans",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/v1/hub/search?q=retirement&source=erisa&limit=10"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Construction Permits, GovCon & Universal Search",
+      "item": [
+        {
+          "name": "Search Construction Permits & Development Leads",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/v1/permits/search?q=commercial&limit=10"
+          }
+        },
+        {
+          "name": "Search USAspending Federal Awards",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/v1/hub/search?q=aerospace&limit=10"
+          }
+        },
+        {
+          "name": "OFAC Sanctions Screening",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/v1/sanctions/search?q=shipping&limit=10"
+          }
+        },
+        {
+          "name": "Company 360 Dossier (x402 or API Key)",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/v1/company/360?name=GE+HealthCare"
+          }
+        }
+      ]
+    }
+  ]
+}
