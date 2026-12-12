@@ -3,7 +3,7 @@
   "name": "ai.mountainwave.meridian/meridian",
   "title": "Meridian by Mountain Wave",
   "description": "574.8M+ US & global public records across 17 verticals: FDA, USPTO, SEC, CMS, EPA, permits, courts.",
-  "version": "1.8.0",
+  "version": "1.9.0",
   "websiteUrl": "https://meridian.mountainwave.ai",
   "remotes": [
     {
@@ -17,12 +17,30 @@
           "isSecret": true
         },
         {
+          "name": "Authorization",
+          "description": "Optional OAuth 2.1 DCR Bearer token (or Bearer mrd_... API key). Protected Resource Metadata: https://meridian.mountainwave.ai/.well-known/oauth-protected-resource/mcp | Authorization Server: https://meridian.mountainwave.ai/.well-known/oauth-authorization-server",
+          "isRequired": false,
+          "isSecret": true
+        },
+        {
           "name": "PAYMENT-SIGNATURE",
-          "description": "Optional x402 v2 Base Mainnet USDC pay-per-call payment signature (gasless EIP-3009 via Coinbase CDP Facilitator). Manifest: https://meridian.mountainwave.ai/.well-known/x402.json",
+          "description": "Optional x402 v2 Base Mainnet USDC pay-per-call payment signature across 27 metered routes (gasless EIP-3009 via Coinbase CDP Facilitator). Manifest: https://meridian.mountainwave.ai/.well-known/x402.json",
           "isRequired": false,
           "isSecret": true
         }
       ]
     }
-  ]
+  ],
+  "_meta": {
+    "ai.mountainwave.meridian/discovery": {
+      "tools_count": 120,
+      "x402_routes_count": 27,
+      "x402_manifest": "https://meridian.mountainwave.ai/.well-known/x402.json",
+      "server_card": "https://meridian.mountainwave.ai/.well-known/mcp/server-card.json",
+      "oauth2_dcr": {
+        "protected_resource_metadata": "https://meridian.mountainwave.ai/.well-known/oauth-protected-resource/mcp",
+        "authorization_server_metadata": "https://meridian.mountainwave.ai/.well-known/oauth-authorization-server"
+      }
+    }
+  }
 }
