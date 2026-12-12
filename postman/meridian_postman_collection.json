@@ -2,7 +2,7 @@
   "info": {
     "_postman_id": "8e44b1d0-6f2a-4b11-9c01-meridian0001",
     "name": "Meridian by Mountain Wave \u2014 Public Records & x402 API",
-    "description": "Query 574.8M+ verified US federal and international open-government public records across 17 verticals (FDA/Global Regulatory, USPTO Patents, SEC Form ADV/Form D/EDGAR, DOL ERISA 5500, USAspending GovCon, CMS Federal Pricing, Construction Permits, EPA, FDIC/NCUA, Geospatial). Free Sandbox key (500/mo), Stripe Pro/Team, or x402 Base Mainnet USDC pay-per-call. Trust Center: https://meridian.mountainwave.ai/trust",
+    "description": "Query 574.8M+ verified US federal and international open-government public records across 17 verticals (FDA/Global Regulatory, USPTO Patents, SEC Form ADV/Form D/EDGAR, DOL ERISA 5500, USAspending GovCon, CMS Federal Pricing, Construction Permits & 1.77M Development Pipeline, EPA, FDIC/NCUA, Geospatial). Free Sandbox key (500/mo), Stripe Pro/Team, or x402 Base Mainnet USDC pay-per-call. Trust Center: https://meridian.mountainwave.ai/trust",
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
   },
   "variable": [
@@ -51,7 +51,7 @@
             ],
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"email\": \"dev@company.com\",\n  \"name\": \"Postman Sandbox\"\n}"
+              "raw": "{\n  \"email\": \"dev@company.com\",\n  \"label\": \"Postman Sandbox\"\n}"
             },
             "url": "{{baseUrl}}/api/v1/keys/sandbox"
           }
@@ -93,28 +93,35 @@
           "name": "Search FDA 510(k) Clearances",
           "request": {
             "method": "GET",
-            "url": "{{baseUrl}}/api/v1/fda/510k?q=catheter&limit=10"
+            "url": "{{baseUrl}}/api/v1/fda/510k/search?q=catheter&limit=10"
           }
         },
         {
           "name": "Search FDA Recalls",
           "request": {
             "method": "GET",
-            "url": "{{baseUrl}}/api/v1/fda/recalls?q=infusion&limit=10"
+            "url": "{{baseUrl}}/api/v1/fda/recalls/search?q=infusion&limit=10"
           }
         },
         {
-          "name": "Search Global Regulatory Crosswalk",
+          "name": "Search Global 8-Authority Regulatory Crosswalk",
           "request": {
             "method": "GET",
-            "url": "{{baseUrl}}/api/v1/global-reg/search?q=stent&limit=10"
+            "url": "{{baseUrl}}/api/v1/hub/regulatory/global-crosswalk?q=stent&limit=10"
           }
         },
         {
-          "name": "FDA Inspections & Citations",
+          "name": "FDA Inspections, Citations & Form 483s",
           "request": {
             "method": "GET",
-            "url": "{{baseUrl}}/api/v1/fda/inspections?q=device&limit=10"
+            "url": "{{baseUrl}}/api/v1/hub/regulatory/inspections-483?q=sterility&limit=10"
+          }
+        },
+        {
+          "name": "FDA Recall-Prediction ML Risk Scores",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/v1/hub/regulatory/recall-predictions?limit=10"
           }
         }
       ]
@@ -142,57 +149,57 @@
       "name": "SEC Form ADV, Form D & ERISA 5500",
       "item": [
         {
-          "name": "Search SEC Form ADV Investment Advisers",
+          "name": "Screen SEC Form ADV Investment Advisers (43.9K RIAs)",
           "request": {
             "method": "GET",
-            "url": "{{baseUrl}}/api/v1/advisers/search?q=wealth&limit=10"
+            "url": "{{baseUrl}}/api/v1/hub/advisers/screen?state=CA&min_aum_m=500&limit=10"
           }
         },
         {
           "name": "Search SEC EDGAR Filings",
           "request": {
             "method": "GET",
-            "url": "{{baseUrl}}/api/v1/sec/search?q=medical&limit=10"
+            "url": "{{baseUrl}}/api/v1/sec/filings/search?q=medical&limit=10"
           }
         },
         {
-          "name": "Search DOL ERISA Form 5500 Plans",
+          "name": "ERISA Form 5500 Service Providers & Ecosystem",
           "request": {
             "method": "GET",
-            "url": "{{baseUrl}}/api/v1/hub/search?q=retirement&source=erisa&limit=10"
+            "url": "{{baseUrl}}/api/v1/hub/workforce/institutional-b2b-ecosystem?state=NY&limit=10"
           }
         }
       ]
     },
     {
-      "name": "Construction Permits, GovCon & Universal Search",
+      "name": "Construction Permits, GovCon & Cross-Agency",
       "item": [
         {
-          "name": "Search Construction Permits & Development Leads",
+          "name": "National Construction Development Pipeline (1.77M Projects)",
           "request": {
             "method": "GET",
-            "url": "{{baseUrl}}/api/v1/permits/search?q=commercial&limit=10"
+            "url": "{{baseUrl}}/api/v1/hub/development-pipeline?state=TX&limit=10"
           }
         },
         {
-          "name": "Search USAspending Federal Awards",
+          "name": "USAspending GovCon Federal Contractors (222.9M Scanned)",
           "request": {
             "method": "GET",
-            "url": "{{baseUrl}}/api/v1/hub/search?q=aerospace&limit=10"
+            "url": "{{baseUrl}}/api/v1/hub/govcon/contractors?q=Lockheed&limit=10"
           }
         },
         {
           "name": "OFAC Sanctions Screening",
           "request": {
             "method": "GET",
-            "url": "{{baseUrl}}/api/v1/sanctions/search?q=shipping&limit=10"
+            "url": "{{baseUrl}}/api/v1/hub/sanctions/ofac-summary?q=shipping&limit=10"
           }
         },
         {
-          "name": "Company 360 Dossier (x402 or API Key)",
+          "name": "Company 360 Dossier",
           "request": {
             "method": "GET",
-            "url": "{{baseUrl}}/api/v1/company/360?name=GE+HealthCare"
+            "url": "{{baseUrl}}/api/v1/companies/dossier?q=GE+HealthCare"
           }
         }
       ]

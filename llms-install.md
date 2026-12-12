@@ -11,7 +11,7 @@ Meridian is a remote Streamable HTTP MCP server hosted at `https://meridian.moun
   "mcpServers": {
     "meridian": {
       "url": "https://meridian.mountainwave.ai/mcp",
-      "type": "streamableHttp",
+      "type": "http",  // use "streamableHttp" in Cline cline_mcp_settings.json
       "disabled": false,
       "autoApprove": []
     }
@@ -29,7 +29,7 @@ curl -sS -X POST https://meridian.mountainwave.ai/api/v1/keys/sandbox \
 
 Then add `"headers": {"X-API-Key": "<returned_api_key>"}` inside the `meridian` server entry.
 
-3. Verify connectivity by calling `tools/list` or invoking any read tool such as `meridian_platform_stats` or `search_patents`.
+3. Verify connectivity by calling `tools/list` or invoking any read tool such as `list_open_data_sources`, `search_patents`, `search_fda_510k`, or `search_universal_hub`.
 
 ## Reference Links
 - Official MCP Registry manifest: https://meridian.mountainwave.ai/.well-known/mcp/server.json
