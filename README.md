@@ -1,20 +1,20 @@
 # Meridian by Mountain Wave — Remote MCP Server & Public Records API
 
-**574.8M+ US & Global Public Records via 1 REST API, 120 Annotated MCP Tools, OAuth 2.1 DCR & 27 x402 USDC Routes**
+**574.8M+ US & Global Public Records via 1 REST API, 121 Annotated MCP Tools (MCP 2026-07-28 + 2025-11-25 + ChatGPT/Claude MCP Apps), OAuth 2.1 CIMD + DCR & 27 x402 USDC Routes**
 
 [![Official MCP Registry](https://img.shields.io/badge/MCP%20Registry-ai.mountainwave.meridian%2Fmeridian%401.9.0-0E7490)](https://registry.modelcontextprotocol.io/v0/servers/ai.mountainwave.meridian%2Fmeridian/versions/latest)
-[![OAuth 2.1 DCR](https://img.shields.io/badge/OAuth%202.1-DCR%20%2B%20PKCE%20S256-4F46E5)](https://meridian.mountainwave.ai/.well-known/oauth-authorization-server)
+[![OAuth 2.1 CIMD + DCR](https://img.shields.io/badge/OAuth%202.1-DCR%20%2B%20PKCE%20S256-4F46E5)](https://meridian.mountainwave.ai/.well-known/oauth-authorization-server)
 [![x402 v2 Base USDC](https://img.shields.io/badge/x402%20v2-27%20Base%20USDC%20Routes-0052FF)](https://meridian.mountainwave.ai/.well-known/x402.json)
 [![Trust Center](https://img.shields.io/badge/Trust%20Center-125%20Clearances-16A34A)](https://meridian.mountainwave.ai/trust)
 
-Meridian by Mountain Wave unifies **574.8M+ verified public records** across **17 verticals** (FDA & Global Medical-Product Regulatory, USPTO Patents, SEC Form ADV/EDGAR/Form D, DOL ERISA 5500, USAspending GovCon, OFAC Sanctions, Construction Permits, EPA, FEMA, FDIC/NCUA, CMS Federal Pricing & Federal Courts) behind one REST API and **120 annotated Streamable HTTP MCP tools** at **`https://meridian.mountainwave.ai/mcp`**.
+Meridian by Mountain Wave unifies **574.8M+ verified public records** across **17 verticals** (FDA & Global Medical-Product Regulatory, USPTO Patents, SEC Form ADV/EDGAR/Form D, DOL ERISA 5500, USAspending GovCon, OFAC Sanctions, Construction Permits, EPA, FEMA, FDIC/NCUA, CMS Federal Pricing & Federal Courts) behind one REST API and **121 annotated Streamable HTTP MCP tools (plus 5 embedded interactive `ui://` MCP Apps / ChatGPT widgets, 6 prompts & SEP-1686 durable tasks)** at **`https://meridian.mountainwave.ai/mcp`**.
 
 - **Website & Interactive Explorer:** https://meridian.mountainwave.ai
-- **Remote MCP Endpoint (Full — 120 tools):** `POST https://meridian.mountainwave.ai/mcp`
-- **Scoped Core MCP Endpoint (20 flagship tools):** `POST https://meridian.mountainwave.ai/mcp?profile=core`
+- **Remote MCP Endpoint (Full — 121 tools):** `POST https://meridian.mountainwave.ai/mcp`
+- **Scoped Core MCP Endpoint (21 flagship tools + `discover_meridian_tools`):** `POST https://meridian.mountainwave.ai/mcp?profile=core`
 - **Always-402 x402 MCP Endpoint:** `POST https://meridian.mountainwave.ai/x402/mcp`
 - **Official MCP Registry ID:** `ai.mountainwave.meridian/meridian` (`1.9.0`)
-- **OAuth 2.1 DCR Discovery:** [`/.well-known/oauth-protected-resource/mcp`](https://meridian.mountainwave.ai/.well-known/oauth-protected-resource/mcp) · [`/.well-known/oauth-authorization-server`](https://meridian.mountainwave.ai/.well-known/oauth-authorization-server)
+- **OAuth 2.1 CIMD + DCR Discovery:** [`/.well-known/oauth-protected-resource/mcp`](https://meridian.mountainwave.ai/.well-known/oauth-protected-resource/mcp) · [`/.well-known/oauth-authorization-server`](https://meridian.mountainwave.ai/.well-known/oauth-authorization-server)
 - **OpenAPI Specification:** https://meridian.mountainwave.ai/openapi.json
 - **x402 v2 Manifest (27 Base Mainnet USDC + CDP Bazaar routes):** https://meridian.mountainwave.ai/.well-known/x402.json
 - **Enterprise Commercial Tier-A Columnar Samples & SQL DDL:** https://meridian.mountainwave.ai/api/v1/enterprise/samples
@@ -72,7 +72,7 @@ claude mcp add --transport http meridian https://meridian.mountainwave.ai/mcp \
 }
 ```
 
-*(Omit `headers` to connect keyless or use OAuth 2.1 DCR automatically in OAuth-capable MCP clients.)*
+*(Omit `headers` to connect keyless or use OAuth 2.1 CIMD + DCR automatically in OAuth-capable MCP clients.)*
 
 ### Autonomous Pay-Per-Call with x402 v2 (`27` Live Base Mainnet USDC Routes)
 
@@ -107,7 +107,7 @@ Backed by **465 open-data sources** (`446` Tier-A commercial-cleared, `236` quer
 
 ## Plans, SDKs & Enterprise Columnar Feeds
 
-- **Sandbox:** `$0/mo` — `500` API/MCP calls/month, instant self-serve key or 1-click OAuth 2.1 DCR, no credit card required
+- **Sandbox:** `$0/mo` — `500` API/MCP calls/month, instant self-serve key or 1-click OAuth 2.1 CIMD + DCR, no credit card required
 - **Pro:** `$249/mo` (`$2,388/yr`) — Stripe Checkout (`https://meridian.mountainwave.ai/pricing`)
 - **Team:** `$899/mo` (`$8,628/yr`) — 5 seats, high-volume API/MCP + team workflows
 - **x402 Pay-Per-Call:** `$0.005–$0.25` USDC on Base Mainnet across **27** routes (no subscription required)

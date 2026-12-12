@@ -33,7 +33,7 @@
   ],
   "_meta": {
     "ai.mountainwave.meridian/discovery": {
-      "tools_count": 120,
+      "tools_count": 121,
       "x402_routes_count": 27,
       "x402_manifest": "https://meridian.mountainwave.ai/.well-known/x402.json",
       "server_card": "https://meridian.mountainwave.ai/.well-known/mcp/server-card.json",
