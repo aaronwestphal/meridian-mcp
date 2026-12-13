@@ -1,0 +1,42 @@
+{
+  "name": "meridian-mcp",
+  "version": "1.9.1",
+  "description": "Thin stdio-to-Streamable-HTTP MCP bridge for Meridian by Mountain Wave (574.8M+ US & global public records, 125 tools).",
+  "type": "module",
+  "license": "MIT",
+  "author": "Mountain Wave, Inc. <support@mountainwave.ai>",
+  "homepage": "https://meridian.mountainwave.ai",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/aaronwestphal/meridian-mcp.git"
+  },
+  "bugs": {
+    "url": "https://github.com/aaronwestphal/meridian-mcp/issues"
+  },
+  "bin": {
+    "meridian-mcp": "./bin/meridian-mcp.mjs"
+  },
+  "files": [
+    "bin/",
+    "README.md",
+    "LICENSE",
+    "server.json"
+  ],
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "meridian",
+    "public-records",
+    "fda",
+    "uspto",
+    "sec",
+    "cms",
+    "construction",
+    "osha",
+    "govcon",
+    "x402"
+  ]
+}

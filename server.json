@@ -3,8 +3,29 @@
   "name": "ai.mountainwave.meridian/meridian",
   "title": "Meridian by Mountain Wave",
   "description": "574.8M+ US & global public records across 17 verticals: FDA, USPTO, SEC, CMS, EPA, permits, courts.",
-  "version": "1.9.0",
+  "version": "1.9.1",
   "websiteUrl": "https://meridian.mountainwave.ai",
+  "icons": [
+    {
+      "src": "https://meridian.mountainwave.ai/favicon.svg",
+      "mimeType": "image/svg+xml",
+      "sizes": [
+        "any"
+      ]
+    },
+    {
+      "src": "https://meridian.mountainwave.ai/media/meridian-logo.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "600x600"
+      ]
+    }
+  ],
+  "repository": {
+    "url": "https://github.com/aaronwestphal/meridian-mcp",
+    "source": "github",
+    "id": "1493329576"
+  },
   "remotes": [
     {
       "type": "streamable-http",
@@ -33,7 +54,7 @@
   ],
   "_meta": {
     "ai.mountainwave.meridian/discovery": {
-      "tools_count": 121,
+      "tools_count": 125,
       "x402_routes_count": 27,
       "x402_manifest": "https://meridian.mountainwave.ai/.well-known/x402.json",
       "server_card": "https://meridian.mountainwave.ai/.well-known/mcp/server-card.json",
